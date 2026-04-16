@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Photo Gallery</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Moments & Perspectives</h1>
+
+        <div class="search-container">
+    <input type="text" id="gallerySearch" placeholder="Search images..." onkeyup="searchImages()">
+</div>
+
+<div class="controls">
+    <button id="playBtn" onclick="toggleSlideshow()">▶ Play</button>
+</div>
+        
+        <div class="filter-buttons">
+            <button class="btn active" onclick="filterSelection('all')">Show all</button>
+            <button class="btn" onclick="filterSelection('nature')">Nature</button>
+            <button class="btn" onclick="filterSelection('city')">City</button>
+            <button class="btn" onclick="filterSelection('tech')">Tech</button>
+        </div>
+
+        <div class="gallery-grid">
+            <div class="gallery-item nature">
+                <img src="https://picsum.photos/id/10/600/400" alt="Nature 1" onclick="openLightbox(0)">
+            </div>
+            <div class="gallery-item city">
+                <img src="https://picsum.photos/id/103/600/400" alt="City 1" onclick="openLightbox(1)">
+            </div>
+            <div class="gallery-item tech">
+                <img src="https://picsum.photos/id/160/600/400" alt="Tech 1" onclick="openLightbox(2)">
+            </div>
+            <div class="gallery-item nature">
+                <img src="https://picsum.photos/id/28/600/400" alt="Nature 2" onclick="openLightbox(3)">
+            </div>
+            <div class="gallery-item city">
+                <img src="https://picsum.photos/id/43/600/400" alt="City 2" onclick="openLightbox(4)">
+            </div>
+            <div class="gallery-item tech">
+                <img src="https://picsum.photos/id/180/600/400" alt="Tech 2" onclick="openLightbox(5)">
+            </div>
+                        
+            <div class="gallery-item nature">
+                <img src="https://picsum.photos/id/37/600/400" alt="Nature 3" onclick="openLightbox(6)">
+            </div>
+            <div class="gallery-item city">
+                <img src="https://picsum.photos/id/43/600/400" alt="City 3" onclick="openLightbox(1)">
+            </div>
+            <div class="gallery-item tech">
+                <img src="https://picsum.photos/id/48/600/400" alt="Tech 3" onclick="openLightbox(2)">
+            </div>
+            <div class="gallery-item nature">
+                <img src="https://picsum.photos/id/38/600/400" alt="Nature 4" onclick="openLightbox(3)">
+            </div>
+            <div class="gallery-item city">
+                <img src="https://picsum.photos/id/49/600/400" alt="City 4" onclick="openLightbox(4)">
+            </div>
+            <div class="gallery-item tech">
+                <img src="https://picsum.photos/id/119/600/400" alt="Tech 4" onclick="openLightbox(5)">
+            </div>
+        </div>
+    </div>
+
+    <div id="lightbox" class="modal">
+        <span class="close" onclick="closeLightbox()">&times;</span>
+        <div class="modal-content">
+            <img id="lightbox-img" src="">
+            <a class="prev" onclick="changeImage(-1)">&#10094;</a>
+            <a class="next" onclick="changeImage(1)">&#10095;</a>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
